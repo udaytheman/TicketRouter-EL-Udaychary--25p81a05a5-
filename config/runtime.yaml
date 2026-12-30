@@ -1,0 +1,11 @@
+app:
+  name: TicketRouter
+  db_path: tickets.db
+  model_dir: models
+queues:
+  - Technical Support
+  - Product Support
+  - Customer Service
+  - IT Support
+  - Billing and Payments
+  - Returns and Exchanges

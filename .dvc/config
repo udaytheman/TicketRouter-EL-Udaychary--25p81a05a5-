@@ -1,0 +1,4 @@
+[core]
+    remote = localstore
+['remote "localstore"']
+    url = /content/drive/MyDrive/ticketrouter_state/dvc_cache

@@ -1,0 +1,38 @@
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+      - data/sample_tickets.csv
+      - src/prepare.py
+    params:
+      - data
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - reference_monitoring.csv
+  baseline:
+    cmd: python -m src.baseline
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/baseline.py
+    metrics:
+      - metrics/baseline.json:
+          cache: false
+  train:
+    cmd: python -m src.train
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/features.py
+      - src/model.py
+      - src/train.py
+    params:
+      - model
+    outs:
+      - models/model.pt
+      - models/featurizer.json
+      - models/config.json
+    metrics:
+      - metrics/fasttext.json:
+          cache: false

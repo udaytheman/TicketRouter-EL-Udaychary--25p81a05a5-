@@ -1,0 +1,102 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/sample_tickets.csv
+      hash: md5
+      md5: e688195be7fe996ce698ec89f7a6d0bf
+      size: 126784
+    - path: src/prepare.py
+      hash: md5
+      md5: 16963fca25d90bdb353ee451962c99e6
+      size: 872
+    params:
+      params.yaml:
+        data:
+          raw_path: data/sample_tickets.csv
+          train_path: data/processed/train.csv
+          test_path: data/processed/test.csv
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: aabafcc27d2fdf64c2d14537589314ad
+      size: 25322
+    - path: data/processed/train.csv
+      hash: md5
+      md5: e8e5dc50d2a756e6ba03cdbfd010bc6b
+      size: 101475
+    - path: reference_monitoring.csv
+      hash: md5
+      md5: e8e5dc50d2a756e6ba03cdbfd010bc6b
+      size: 101475
+  baseline:
+    cmd: python -m src.baseline
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: aabafcc27d2fdf64c2d14537589314ad
+      size: 25322
+    - path: data/processed/train.csv
+      hash: md5
+      md5: e8e5dc50d2a756e6ba03cdbfd010bc6b
+      size: 101475
+    - path: src/baseline.py
+      hash: md5
+      md5: 0473f3f892d25ca4ca6e14c4e2ffb688
+      size: 1040
+    outs:
+    - path: metrics/baseline.json
+      hash: md5
+      md5: e7f2317581e33801866143686dc61bbe
+      size: 40
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: aabafcc27d2fdf64c2d14537589314ad
+      size: 25322
+    - path: data/processed/train.csv
+      hash: md5
+      md5: e8e5dc50d2a756e6ba03cdbfd010bc6b
+      size: 101475
+    - path: src/features.py
+      hash: md5
+      md5: 6c032625de43d1757dcb72c23d4f7ccf
+      size: 1220
+    - path: src/model.py
+      hash: md5
+      md5: b3f892292bdc1b2ed44883fe69d08b0f
+      size: 441
+    - path: src/train.py
+      hash: md5
+      md5: 0e5eda58f4c90e010a56cb1c0c3dd750
+      size: 3201
+    params:
+      params.yaml:
+        model:
+          max_features: 10000
+          embed_dim: 64
+          epochs: 8
+          batch_size: 64
+          lr: 0.003
+    outs:
+    - path: metrics/fasttext.json
+      hash: md5
+      md5: 2f9999a3f3aa510d2eeb6a74c7e7e4ae
+      size: 60
+    - path: models/config.json
+      hash: md5
+      md5: f86425df5a936423ea4a21290b3c2cf8
+      size: 208
+    - path: models/featurizer.json
+      hash: md5
+      md5: f3f96752ed5470acaa52b871be267799
+      size: 13944
+    - path: models/model.pt
+      hash: md5
+      md5: 75aa1aebe3ab36e554ed826af680559a
+      size: 273423
